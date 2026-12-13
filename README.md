@@ -8,6 +8,14 @@
 
 **Contribute or sponsor:** [law.nshipyard.com](https://law.nshipyard.com) is the public site for this project: the claim desk, the leaderboard, and the sponsor tiers.
 
+> ### Fork Attribution & Visual Audit Extensions (`ShreeshaJay/lean-canadian-law`)
+> This repository is a fork of **[`richardsondx/lean-canadian-law`](https://github.com/richardsondx/lean-canadian-law)** by **Richardson Dackam** (MIT License), who built the Canadian Lean 4 statutory corpus (125 shards, 11,748 bilingual instruments, 269,084 sections), the F1–F6 audit & rules layers, and the `Bills/C43.lean` formalization (building on the methodology pioneered by **[Lexifina (`lexifina/lean-us-law`)](https://github.com/lexifina/lean-us-law)**).
+>
+> **Extensions added on top of `richardsondx/lean-canadian-law` in this fork:**
+> - [`audit/circular_and_faults.py`](audit/circular_and_faults.py) & [`lean-proofs/CaAudit/FaultsAndCycles.lean`](lean-proofs/CaAudit/FaultsAndCycles.lean): Automated discovery and standalone Lean 4.23.0 kernel proofs (`by decide`, `0 axioms`) for 476 circular statutory definition loops (including the 24-term *Income Tax Act* `s. 127(9)` dependency graph), duplicate section designations (`NSIRA Act` `s. 15.1`), and dangling cross-references (`C-5.85` `s. 7` → `I-21` `s. 28.1`).
+> - [`audit/bilingual_audit.py`](audit/bilingual_audit.py) & [`lean-proofs/CaAudit/BilingualMismatches.lean`](lean-proofs/CaAudit/BilingualMismatches.lean): Bilingual equal-authenticity (*Constitution Act, 1982*, s. 18 & *Interpretation Act*, s. 11) structural and deontic modal conflict extractor + Lean 4.23.0 kernel proofs (`0 axioms`).
+> - [`video/`](video/) & [`cloudbuild.yaml`](cloudbuild.yaml): Serverless Google Cloud Build verification pipeline and 90-second (`5,400`-frame, `1080p60`) Remotion data-journalism infographic video bound directly to verified [`video/src/data/findings.json`](video/src/data/findings.json) and [`results/lean-kernel-verification.log`](results/lean-kernel-verification.log).
+
 Canadian federal law, written in Lean 4, so a proof checker can
 check what the law says about itself and find where it fails.
 

@@ -1,0 +1,22 @@
+{
+  "name": "canadian-law-lean-video",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build": "remotion render src/index.ts CanadianLawAudit out/canadian-law-lean.mp4",
+    "still": "remotion still src/index.ts CanadianLawAudit out/preview.png --frame=900",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.286",
+    "@remotion/renderer": "4.0.286",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "remotion": "4.0.286"
+  },
+  "devDependencies": {
+    "@types/react": "18.3.12",
+    "@types/web": "0.0.166",
+    "typescript": "5.7.2"
+  }
+}

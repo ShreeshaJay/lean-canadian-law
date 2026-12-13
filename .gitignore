@@ -1,4 +1,11 @@
 .lake/
+lean-proofs/.lake/
 src-data/
 __pycache__/
 *.olean
+node_modules/
+video/node_modules/
+video/out/
+out/
+*.mp4
+laws-lois-xml/

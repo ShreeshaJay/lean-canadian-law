@@ -1,0 +1,117 @@
+timeout: "2400s"
+options:
+  machineType: "E2_HIGHCPU_8"
+  diskSizeGb: 80
+
+steps:
+  - id: "fetch-corpora"
+    name: "gcr.io/cloud-builders/git"
+    entrypoint: "bash"
+    args:
+      - "-ceu"
+      - |
+        echo "Cloning lean-canadian-law and Justice Canada laws-lois-xml in parallel..."
+        git clone --depth 1 https://github.com/richardsondx/lean-canadian-law.git /workspace/lean-canadian-law &
+        PID1=$$!
+        git clone --depth 1 https://github.com/justicecanada/laws-lois-xml.git /workspace/laws-lois-xml &
+        PID2=$$!
+        wait $$PID1
+        wait $$PID2
+        echo "Corpora fetched successfully."
+
+  - id: "run-statutory-and-bilingual-audits"
+    name: "python:3.12-slim"
+    entrypoint: "bash"
+    args:
+      - "-ceu"
+      - |
+        mkdir -p /workspace/shared /workspace/out /workspace/lean-proofs/CaAudit
+        echo "Running Statutory Broken-Links & Circular-Definitions Audit..."
+        python3 /workspace/audit/circular_and_faults.py \
+          --laws-xml-dir /workspace/laws-lois-xml \
+          --lean-results-dir /workspace/lean-canadian-law/results \
+          --lean-out /workspace/lean-proofs/CaAudit/FaultsAndCycles.lean \
+          --json-out /workspace/shared/faults_and_cycles.json
+
+        echo "Running Bilingual English-French Equal-Authenticity Mismatch Audit..."
+        python3 /workspace/audit/bilingual_audit.py \
+          --laws-xml-dir /workspace/laws-lois-xml \
+          --lean-results-dir /workspace/lean-canadian-law/results \
+          --lean-out /workspace/lean-proofs/CaAudit/BilingualMismatches.lean \
+          --json-out /workspace/shared/bilingual_mismatches.json
+
+        echo "Merging verified findings into Remotion video data..."
+        python3 /workspace/audit/merge_findings.py \
+          --faults-json /workspace/shared/faults_and_cycles.json \
+          --bilingual-json /workspace/shared/bilingual_mismatches.json \
+          --counts-json /workspace/lean-canadian-law/results/counts.json \
+          --f5-json /workspace/lean-canadian-law/results/f5-findings.json \
+          --video-findings-out /workspace/video/src/data/findings.json \
+          --report-out /workspace/out/audit-report.json
+
+        cp /workspace/video/src/data/findings.json /workspace/out/findings.json
+        cp /workspace/lean-proofs/CaAudit/FaultsAndCycles.lean /workspace/out/FaultsAndCycles.lean
+        cp /workspace/lean-proofs/CaAudit/BilingualMismatches.lean /workspace/out/BilingualMismatches.lean
+
+  - id: "verify-lean4-kernel-proofs"
+    name: "debian:bookworm-slim"
+    entrypoint: "bash"
+    args:
+      - "-ceuo"
+      - "pipefail"
+      - |
+        apt-get update && apt-get install -y --no-install-recommends curl ca-certificates git
+        curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.23.0
+        export PATH="$$HOME/.elan/bin:$$PATH"
+        lean --version | tee /workspace/out/lean-kernel-verification.log
+
+        echo "=== 1. Kernel-checking newly discovered Cycle, Fault & Bilingual theorems ===" | tee -a /workspace/out/lean-kernel-verification.log
+        cd /workspace/lean-proofs
+        lake build 2>&1 | tee -a /workspace/out/lean-kernel-verification.log
+
+        echo "=== 2. Kernel-checking Constitution Acts (1867 & 1982) & Bill C-43 ===" | tee -a /workspace/out/lean-kernel-verification.log
+        cd /workspace/lean-canadian-law
+        lake build CaLaw.Basic CaLaw.Index CaLaw.Constitution 2>&1 | tee -a /workspace/out/lean-kernel-verification.log
+        lake env lean Bills/C43.lean 2>&1 | tee -a /workspace/out/lean-kernel-verification.log
+        echo "ALL LEAN 4.23.0 PROOFS VERIFIED BY KERNEL." | tee -a /workspace/out/lean-kernel-verification.log
+
+  - id: "render-remotion-1080p60-mp4"
+    name: "node:22-bookworm"
+    entrypoint: "bash"
+    args:
+      - "-ceu"
+      - |
+        apt-get update && apt-get install -y --no-install-recommends \
+          ffmpeg libnss3 libatk1.0-0 libatk-bridge2.0-0 libcups2 libdrm2 \
+          libxkbcommon0 libxcomposite1 libxdamage1 libxfixes3 libxrandr2 \
+          libgbm1 libasound2 libpango-1.0-0 libcairo2 libxshmfence1 \
+          fonts-dejavu-core fonts-liberation2 fonts-noto-core fonts-noto-color-emoji
+
+        cd /workspace/video
+        npm install --no-audit --no-fund
+        npm run typecheck
+
+        echo "Rendering 8 v2 QA keyframes across all infographic & credit scenes..."
+        npx remotion still src/index.ts CanadianLawAudit /workspace/out/frame-v2-0420-galaxy.png --frame=420
+        npx remotion still src/index.ts CanadianLawAudit /workspace/out/frame-v2-0960-treemap.png --frame=960
+        npx remotion still src/index.ts CanadianLawAudit /workspace/out/frame-v2-1500-faults.png --frame=1500
+        npx remotion still src/index.ts CanadianLawAudit /workspace/out/frame-v2-2060-lineage.png --frame=2060
+        npx remotion still src/index.ts CanadianLawAudit /workspace/out/frame-v2-2660-graph25.png --frame=2660
+        npx remotion still src/index.ts CanadianLawAudit /workspace/out/frame-v2-3480-bilingual-pipe.png --frame=3480
+        npx remotion still src/index.ts CanadianLawAudit /workspace/out/frame-v2-4620-billc43-graph.png --frame=4620
+        npx remotion still src/index.ts CanadianLawAudit /workspace/out/frame-v2-5200-credits.png --frame=5200
+
+        echo "Rendering full 90s (5,400 frames) 1920x1080@60fps H.264 MP4 for X..."
+        npx remotion render src/index.ts CanadianLawAudit /workspace/out/canadian-law-lean-v2.mp4 \
+          --codec=h264 \
+          --crf=18 \
+          --pixel-format=yuv420p \
+          --concurrency=6
+
+        ls -lh /workspace/out/
+
+artifacts:
+  objects:
+    location: "gs://shreesha-space-lean-audit/artifacts-v2/"
+    paths:
+      - "/workspace/out/*"

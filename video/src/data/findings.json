@@ -1,0 +1,530 @@
+{
+  "corpus": {
+    "instruments": 11748,
+    "actsPerLang": 973,
+    "regulationsPerLang": 4901,
+    "totalSections": 269084,
+    "liveSections": 230345,
+    "repealedPlaceholders": 38739,
+    "subdivisions": 972401,
+    "constitutionSections": 224,
+    "taggedCrossRefs": 186888,
+    "plaintextCitations": 366678,
+    "leanShards": 125,
+    "leanVersion": "4.23.0"
+  },
+  "faultTotals": {
+    "provedDanglingTagged": 132,
+    "plaintextBrokenRefs": 11793,
+    "plaintextPrecisionPct": 96.7,
+    "repealedActRefs": 2566,
+    "repealedPrecisionPct": 93.8,
+    "duplicateSections": 6,
+    "definitionCycles": 476,
+    "structuralDivergences": 13,
+    "bilingualSemanticMismatches": 3
+  },
+  "featuredBrokenLinks": [
+    {
+      "act": "National Security and Intelligence Review Agency Act",
+      "chapter": "N-16.62",
+      "section": "s. 15.1",
+      "kind": "Duplicate Section",
+      "quote": "[National Security and Intelligence Committee of Parliamentarians] s. 15.1: The Review Agency may provide to the National Security and Intelligence... | [Coordination with Privacy Commissioner] s. 15.1: When...",
+      "detail": "Two distinct enacted sections in National Security and Intelligence Review Agency Act carry designation s. 15.1, breaking statutory citation uniqueness.",
+      "leanTheorem": "CaAudit.duplicate_section_verified"
+    },
+    {
+      "act": "Canada-Germany Tax Agreement Act, 1982",
+      "chapter": "C-5.85",
+      "section": "s. 7",
+      "kind": "Dangling Reference",
+      "quote": "When each House of Parliament enacts rules whereby any regulation made subject to negative resolution of Parliament within the meaning of section 28.1 of the Interpretation Act may be made the...",
+      "detail": "Live provision cites section 28.1 of the Interpretation Act, which is non-existent in Interpretation Act (50 live sections).",
+      "leanTheorem": "CaAudit.dangling_ref_verified"
+    },
+    {
+      "act": "Excise Tax Act",
+      "chapter": "E-15",
+      "section": "s. 295",
+      "kind": "Ghost Act Reference",
+      "quote": "any legal proceedings relating to the administration or enforcement of this Act, the Canada Pension Plan, the Employment Insurance Act, the Unemployment Insurance Act or any other Act of...",
+      "detail": "Live statute in force still cites the repealed Unemployment Insurance Act (absent from all 973 active Consolidated Acts; retained alongside successor statutes for legacy records).",
+      "leanTheorem": "CaAudit.ghost_act_ref_verified"
+    }
+  ],
+  "featuredCycle": {
+    "act": "Income Tax Act",
+    "chapter": "I-3.3",
+    "nodes": [
+      {
+        "term": "certified property",
+        "section": "s. 127(9)",
+        "excerpt": "certified property of a taxpayer means any ... (a) or (b) of the definition qualified property in this subsection (a) that was acquired..."
+      },
+      {
+        "term": "qualified property",
+        "section": "s. 127(9)",
+        "excerpt": "qualified property, of a taxpayer, means ... for the purpose of the definition specified percentage;"
+      },
+      {
+        "term": "specified percentage",
+        "section": "s. 127(9)",
+        "excerpt": "specified percentage means (a) in respect of a ... in 1988, 3%, (d) in respect of certified property (i) included in subparagraph..."
+      }
+    ],
+    "subgraphNodes": [
+      {
+        "term": "certified property",
+        "section": "s. 127(9)",
+        "refs": [
+          "approved project",
+          "qualified property"
+        ]
+      },
+      {
+        "term": "qualified property",
+        "section": "s. 127(9)",
+        "refs": [
+          "qualified resource property",
+          "specified percentage"
+        ]
+      },
+      {
+        "term": "specified percentage",
+        "section": "s. 127(9)",
+        "refs": [
+          "approved project",
+          "certified property",
+          "contract payment",
+          "eligible apprentice",
+          "eligible salary and wages",
+          "Gaspé Peninsula",
+          "government assistance",
+          "non-government assistance",
+          "pre-production mining expenditure",
+          "qualified expenditure",
+          "qualified property",
+          "qualified resource property"
+        ]
+      },
+      {
+        "term": "approved project",
+        "section": "s. 127(9)",
+        "refs": []
+      },
+      {
+        "term": "qualified resource property",
+        "section": "s. 127(9)",
+        "refs": [
+          "specified percentage"
+        ]
+      },
+      {
+        "term": "contract payment",
+        "section": "s. 127(9)",
+        "refs": []
+      },
+      {
+        "term": "eligible apprentice",
+        "section": "s. 127(9)",
+        "refs": []
+      },
+      {
+        "term": "eligible salary and wages",
+        "section": "s. 127(9)",
+        "refs": [
+          "eligible apprentice",
+          "qualified expenditure"
+        ]
+      },
+      {
+        "term": "Gaspé Peninsula",
+        "section": "s. 127(9)",
+        "refs": []
+      },
+      {
+        "term": "government assistance",
+        "section": "s. 127(9)",
+        "refs": []
+      },
+      {
+        "term": "non-government assistance",
+        "section": "s. 127(9)",
+        "refs": []
+      },
+      {
+        "term": "pre-production mining expenditure",
+        "section": "s. 127(9)",
+        "refs": []
+      },
+      {
+        "term": "qualified expenditure",
+        "section": "s. 127(9)",
+        "refs": [
+          "second term shared-use-equipment"
+        ]
+      },
+      {
+        "term": "apprenticeship expenditure",
+        "section": "s. 127(9)",
+        "refs": [
+          "eligible apprentice",
+          "eligible salary and wages"
+        ]
+      },
+      {
+        "term": "consolidated financial statements",
+        "section": "s. 127(9)",
+        "refs": []
+      },
+      {
+        "term": "consolidated group",
+        "section": "s. 127(9)",
+        "refs": [
+          "consolidated financial statements"
+        ]
+      },
+      {
+        "term": "eligible Canadian public corporation",
+        "section": "s. 127(9)",
+        "refs": []
+      },
+      {
+        "term": "eligible taxpayer",
+        "section": "s. 127(9)",
+        "refs": []
+      },
+      {
+        "term": "fiscal year",
+        "section": "s. 127(9)",
+        "refs": []
+      },
+      {
+        "term": "flow-through critical mineral mining expenditure",
+        "section": "s. 127(9)",
+        "refs": [
+          "investment tax credit",
+          "qualified professional engineer or professional geoscientist"
+        ]
+      },
+      {
+        "term": "flow-through mining expenditure",
+        "section": "s. 127(9)",
+        "refs": [
+          "investment tax credit"
+        ]
+      },
+      {
+        "term": "investment tax credit",
+        "section": "s. 127(9)",
+        "refs": [
+          "apprenticeship expenditure",
+          "contract payment",
+          "eligible apprentice",
+          "eligible salary and wages",
+          "government assistance",
+          "non-government assistance",
+          "pre-production mining expenditure",
+          "qualified expenditure",
+          "qualified property",
+          "qualified resource property",
+          "second term shared-use-equipment",
+          "specified percentage"
+        ]
+      },
+      {
+        "term": "qualified professional engineer or professional geoscientist",
+        "section": "s. 127(9)",
+        "refs": [
+          "flow-through critical mineral mining expenditure"
+        ]
+      },
+      {
+        "term": "second term shared-use-equipment",
+        "section": "s. 127(9)",
+        "refs": []
+      }
+    ],
+    "leanTheorem": "CaAudit.definition_cycle_verified",
+    "leanSnippet": "def featuredCyclePath : List String := [\"certified property\", \"qualified property\", \"specified percentage\"]\ntheorem definition_cycle_verified :\n    isValidCycle featuredDefGraph featuredCyclePath = true := by decide"
+  },
+  "featuredBilingual": [
+    {
+      "actEn": "Railway Safety Appliance Standards Regulations",
+      "actFr": "Règlement sur les normes applicables aux appareils de sécurité des chemins de fer",
+      "chapter": "C.R.C., c. 1171",
+      "section": "Sched. I, s. 260.1",
+      "mismatchType": "Structural Divergence (Missing Provision)",
+      "enQuote": "[Section 260 omitted; corrupted as s. 260. 1 1/4-inch iron or steel pipe. Minimum clearance, 2 1/2 inches.]",
+      "enHighlight": "1/4-inch iron or steel pipe",
+      "frQuote": "Art. 260 Tuyau en fer ou en acier, de 1 1/4 pouce. Espace libre, au moins 2 1/2 pouces.",
+      "frHighlight": "1 1/4 pouce",
+      "impact": "English XML absorbed '1' into section label '260. 1', erasing s. 260 and shrinking a mandatory 1 1/4-inch steel railway safety railing to 1/4-inch.",
+      "leanTheorem": "CaAudit.bilingual_equal_authenticity_conflict",
+      "leanSnippet": "theorem bilingual_equal_authenticity_conflict : pair.equallyAuthoritative = true ∧ pair.enVal ≠ pair.frVal := by decide"
+    },
+    {
+      "actEn": "Bank Act",
+      "actFr": "Loi sur les banques",
+      "chapter": "B-1.01",
+      "section": "s. 216.04",
+      "mismatchType": "Deontic Modal Asymmetry (May vs. Doit)",
+      "enQuote": "An application under section 216.01 may be made no later than three months after the bank’s conversion proposal has been approved by the shareholders.",
+      "enHighlight": "may be",
+      "frQuote": "La demande visée à l’article 216.01 doit être présentée dans les trois mois suivant l’adoption de la proposition de transformation par les actionnaires.",
+      "frHighlight": "doit",
+      "impact": "Under Interpretation Act s. 11, English 'may be ... no later than' frames an optional filing with a 3-month cap, while French 'doit' uses an imperative verb — a deontic modal asymmetry.",
+      "leanTheorem": "CaAudit.bilingual_conflict_2",
+      "leanSnippet": "theorem bilingual_conflict_2 : bilingualPair2.equallyAuthoritative = true ∧ bilingualPair2.enVal ≠ bilingualPair2.frVal := by decide"
+    },
+    {
+      "actEn": "Marine Insurance Act",
+      "actFr": "Loi sur l’assurance maritime",
+      "chapter": "M-0.6",
+      "section": "s. 82(1)",
+      "mismatchType": "Deontic Modal Asymmetry (May vs. Doit)",
+      "enQuote": "A premium or part of a premium that is returnable to the insured may, if paid, be recovered by the insured from the insurer and may, if not paid, be retained by the insured or the insured’s agent.",
+      "enHighlight": "may",
+      "frQuote": "En cas de ristourne totale ou partielle de la prime, l’assureur est tenu de rembourser la prime à l’assuré si celui-ci l’a déjà payée, l’assuré ou son mandataire pouvant la retenir s’ils ne l’ont pas encore payée.",
+      "frHighlight": "est tenu de",
+      "impact": "Under Interpretation Act s. 11, English 'may' uses permissive modal framing while French 'est tenu de' states an imperative obligation across equally authoritative texts.",
+      "leanTheorem": "CaAudit.bilingual_conflict_3",
+      "leanSnippet": "theorem bilingual_conflict_3 : bilingualPair3.equallyAuthoritative = true ∧ bilingualPair3.enVal ≠ bilingualPair3.frVal := by decide"
+    },
+    {
+      "actEn": "Post Office Savings Bank Regulations",
+      "actFr": "C.R.C. 1955, p. 2561 (Codification française)",
+      "chapter": "C.R.C. 1955, p. 2561",
+      "section": "Entire Instrument",
+      "mismatchType": "Structural Divergence (Missing Provision)",
+      "enQuote": "1 These Regulations may be cited as the Post Office Savings Bank Regulations.",
+      "enHighlight": "1 These Regulations may ",
+      "frQuote": "[Aucune version française publiée dans le recueil codifié des textes réglementaires fédéraux]",
+      "frHighlight": "Aucune version française",
+      "impact": "Entire consolidated federal instrument exists in English with zero corresponding French text.",
+      "leanTheorem": "CaAudit.bilingual_conflict_4",
+      "leanSnippet": "theorem bilingual_conflict_4 : bilingualPair4.equallyAuthoritative = true ∧ bilingualPair4.enVal ≠ bilingualPair4.frVal := by decide"
+    }
+  ],
+  "parliamentBillCheck": {
+    "bill": "Bill C-43 (45-1)",
+    "title": "Budget 2026 Implementation Act, No. 1",
+    "stage": "First Reading — Nov 26, 2026",
+    "clausesEncoded": 71,
+    "amendmentOps": 276,
+    "targetAct": "Income Tax Act (R.S.C., 1985, c. 1 (5th Supp.))",
+    "addedSections": [
+      "262.1"
+    ],
+    "repealedSection": "s. 122.72",
+    "l2InsertedRefsChecked": 128,
+    "orphanedCitationsFound": 15,
+    "l4DefRefsChecked": 43,
+    "l4CrossClauseFlagged": 10,
+    "repealCallSites": [
+      {
+        "section": "s. 117",
+        "citations": 8,
+        "citingAlsoAmended": true
+      },
+      {
+        "section": "s. 152",
+        "citations": 2,
+        "citingAlsoAmended": true
+      },
+      {
+        "section": "s. 160.1",
+        "citations": 2,
+        "citingAlsoAmended": true
+      },
+      {
+        "section": "s. 164",
+        "citations": 2,
+        "citingAlsoAmended": true
+      },
+      {
+        "section": "s. 6",
+        "citations": 1,
+        "citingAlsoAmended": true
+      }
+    ],
+    "leanFile": "Bills/C43.lean",
+    "leanTheorem": "CaLaw.Bills.l3_repeal_impact"
+  },
+  "infographics": {
+    "referenceBreakdown": {
+      "externalTagged": 125328,
+      "internalTagged": 49037,
+      "definitionTagged": 12334,
+      "crossActTagged": 189,
+      "plaintextResolved": 252916,
+      "plaintextDynamic": 101969,
+      "plaintextBroken": 11793
+    },
+    "topLargestActs": [
+      {
+        "act": "Criminal Code",
+        "chapter": "C-46",
+        "liveSections": 1570,
+        "definitions": 342
+      },
+      {
+        "act": "Bank Act",
+        "chapter": "B-1.01",
+        "liveSections": 1282,
+        "definitions": 243
+      },
+      {
+        "act": "Insurance Companies Act",
+        "chapter": "I-11.8",
+        "liveSections": 1186,
+        "definitions": 173
+      },
+      {
+        "act": "Canada Elections Act",
+        "chapter": "E-2.01",
+        "liveSections": 915,
+        "definitions": 111
+      },
+      {
+        "act": "Jobs, Growth and Long-term Prosperity Act",
+        "chapter": "J-0.8",
+        "liveSections": 748,
+        "definitions": 0
+      },
+      {
+        "act": "Income Tax Act",
+        "chapter": "I-3.3",
+        "liveSections": 712,
+        "definitions": 2038
+      },
+      {
+        "act": "National Defence Act",
+        "chapter": "N-5",
+        "liveSections": 663,
+        "definitions": 93
+      },
+      {
+        "act": "Jobs and Economic Growth Act",
+        "chapter": "J-0.7",
+        "liveSections": 662,
+        "definitions": 3
+      }
+    ],
+    "externalKernelRowsTotal": 30537,
+    "externalFaultTaxonomy": [
+      {
+        "key": "incorporatedStandard",
+        "label": "Technical Standards (CSA / ISO)",
+        "count": 4757,
+        "category": "valid-ext",
+        "samplePrecisionPct": 100.0
+      },
+      {
+        "key": "gazetteDesign",
+        "label": "Canada Gazette Notices",
+        "count": 4693,
+        "category": "valid-ext",
+        "samplePrecisionPct": 100.0
+      },
+      {
+        "key": "otherFederalInstrument",
+        "label": "Orders & Non-Index Instruments",
+        "count": 4322,
+        "category": "other-fed",
+        "samplePrecisionPct": 55.6
+      },
+      {
+        "key": "provincialStatute",
+        "label": "Provincial & Territorial Acts",
+        "count": 3167,
+        "category": "valid-ext",
+        "samplePrecisionPct": 90.0
+      },
+      {
+        "key": "repealedInstrument",
+        "label": "Repealed Federal Acts ('Ghosts')",
+        "count": 2566,
+        "category": "fault",
+        "samplePrecisionPct": 93.8
+      },
+      {
+        "key": "federalActByName",
+        "label": "Active Acts Missing XML Link",
+        "count": 2474,
+        "category": "xml-gap",
+        "samplePrecisionPct": 100.0
+      },
+      {
+        "key": "internationalOrForeign",
+        "label": "Treaties & Foreign Statutes",
+        "count": 1440,
+        "category": "valid-ext",
+        "samplePrecisionPct": 100.0
+      },
+      {
+        "key": "constDesign",
+        "label": "Constitutional Enactments",
+        "count": 742,
+        "category": "valid-ext",
+        "samplePrecisionPct": 100.0
+      },
+      {
+        "key": "unclassified",
+        "label": "Unclassified External Residue",
+        "count": 6376,
+        "category": "unclassified",
+        "samplePrecisionPct": null
+      }
+    ],
+    "faultLineage": {
+      "totalTracedRows": 5763,
+      "tierAVerified": 809,
+      "tierBAttributed": 4451,
+      "tierCUnattributed": 503,
+      "attributedPct": 91.3,
+      "verifiedAmendingProvisionPct": 14.0,
+      "byFaultClass": {
+        "defref": 5631,
+        "internal": 101,
+        "external": 31
+      },
+      "buckets": [
+        {
+          "era": "Pre-2006",
+          "faults": 197
+        },
+        {
+          "era": "2006–2010",
+          "faults": 166
+        },
+        {
+          "era": "2011–2014",
+          "faults": 103
+        },
+        {
+          "era": "2015–2018",
+          "faults": 716
+        },
+        {
+          "era": "2019–2022",
+          "faults": 1646
+        },
+        {
+          "era": "2023–2026",
+          "faults": 2362
+        }
+      ]
+    }
+  },
+  "attribution": {
+    "upstreamRepo": "github.com/richardsondx/lean-canadian-law",
+    "upstreamAuthor": "Richardson Dackam",
+    "upstreamLicense": "MIT License",
+    "inspirationRepo": "github.com/lexifina/lean-us-law",
+    "inspirationAuthor": "Lexifina",
+    "forkRepo": "github.com/ShreeshaJay/lean-canadian-law",
+    "primarySources": "Justice Canada Consolidated LIMS XML • Parliament of Canada LEGISinfo"
+  }
+}

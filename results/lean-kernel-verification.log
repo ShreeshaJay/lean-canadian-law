@@ -1,0 +1,27 @@
+Lean (version 4.23.0, x86_64-unknown-linux-gnu, commit 50aaf682e9b74ab92880292a25c68baa1cc81c87, Release)
+=== 1. Kernel-checking newly discovered Cycle, Fault & Bilingual theorems ===
+info: ca-audit: no previous manifest, creating one from scratch
+info: toolchain not updated; already up-to-date
+ℹ [2/5] Built CaAudit.BilingualMismatches (792ms)
+info: CaAudit/BilingualMismatches.lean:131:0: 'CaAudit.bilingual_equal_authenticity_conflict' does not depend on any axioms
+info: CaAudit/BilingualMismatches.lean:132:0: 'CaAudit.all_featured_bilingual_conflicts' does not depend on any axioms
+info: CaAudit/BilingualMismatches.lean:133:0: 'CaAudit.bilingual_conflict_1' does not depend on any axioms
+info: CaAudit/BilingualMismatches.lean:134:0: 'CaAudit.bilingual_conflict_2' does not depend on any axioms
+info: CaAudit/BilingualMismatches.lean:135:0: 'CaAudit.bilingual_conflict_3' does not depend on any axioms
+info: CaAudit/BilingualMismatches.lean:136:0: 'CaAudit.bilingual_conflict_4' does not depend on any axioms
+ℹ [3/5] Built CaAudit.FaultsAndCycles (2.7s)
+info: CaAudit/FaultsAndCycles.lean:246:0: 'CaAudit.duplicate_section_verified' does not depend on any axioms
+info: CaAudit/FaultsAndCycles.lean:247:0: 'CaAudit.dangling_ref_verified' does not depend on any axioms
+info: CaAudit/FaultsAndCycles.lean:248:0: 'CaAudit.ghost_act_ref_verified' does not depend on any axioms
+info: CaAudit/FaultsAndCycles.lean:249:0: 'CaAudit.definition_cycle_verified' does not depend on any axioms
+✔ [4/5] Built CaAudit (189ms)
+Build completed successfully (5 jobs).
+=== 2. Kernel-checking Constitution Acts (1867 & 1982) & Bill C-43 ===
+⚠ [2/4] Built CaLaw.Basic (477ms)
+warning: CaLaw/Basic.lean:71:7: `List.get?` has been deprecated: Use `a[i]?` instead.
+warning: CaLaw/Basic.lean:82:7: `List.get?` has been deprecated: Use `a[i]?` instead.
+warning: CaLaw/Basic.lean:92:7: `List.get?` has been deprecated: Use `a[i]?` instead.
+✔ [3/4] Built CaLaw.Index (4.8s)
+✔ [4/4] Built CaLaw.Constitution (38s)
+Build completed successfully (4 jobs).
+ALL LEAN 4.23.0 PROOFS VERIFIED BY KERNEL.
